@@ -4,8 +4,9 @@
 
 At the core, [**wica-framework**](https://github.com/funwithagents/wica-framework) is a generic agent brain with multimodal inputs and outputs: any perception can flow in, and any capability can be exposed as an action. [**wica-interaction**](https://github.com/funwithagents/wica-interaction) builds on it to link everything together into one interaction app, running on a computer or inside a robot. Around them, modular components handle the rest of the interaction: senses (speech recognition, vision), a voice (streaming TTS) and robot bodies (NAO, Reachy Mini).
 
-<!-- TODO: replace with a 10–20 s GIF of an agent talking through a NAO or Reachy Mini -->
-<!-- ![demo](https://raw.githubusercontent.com/funwithagents/.github/main/profile/demo.gif) -->
+![A Reachy Mini telling a story stops when a hand is raised, then reads a number shown with fingers](https://raw.githubusercontent.com/funwithagents/.github/main/profile/demo.gif)
+
+▶️ [Watch the full 2-minute demo on YouTube](https://www.youtube.com/watch?v=nxuDLT6y4A8)
 
 ## How the pieces fit
 
