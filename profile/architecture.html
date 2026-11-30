@@ -1,0 +1,103 @@
+<!doctype html>
+<!--
+The diagram of the organization README ("How the pieces fit"): the ASCII diagram it replaces, drawn.
+Four stages top to bottom (senses, brain, voice, bodies), the stage name on the left, the
+repositories in the box, a short note on the right.
+
+Icons: Lucide (ISC licence), https://lucide.dev
+
+Render (1000x510, 2x):
+  "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless --hide-scrollbars \
+    --force-device-scale-factor=2 --window-size=1000,510 \
+    --screenshot=architecture.png architecture.html
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>funwithagents: how the pieces fit</title>
+<style>
+  :root {
+    --bg: #1A1E24; --card: #20242C; --line: #343A46; --text: #E8EAEE; --muted: #A3AAB8;
+    --red: #FF4D4D; --blue: #89CFF0; --wire: #6A7283; --inner: #2A2F39;
+    --sans: -apple-system, "SF Pro Text", "Helvetica Neue", Arial, sans-serif;
+    --mono: "SF Mono", Menlo, Consolas, monospace;
+  }
+  * { box-sizing: border-box; margin: 0; }
+  html, body { width: 1000px; height: 510px; background: var(--bg); overflow: hidden; }
+  body { font-family: var(--sans); color: var(--text); padding: 32px 40px 0; }
+
+  .ico { fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+
+  .row { display: grid; grid-template-columns: 150px 500px 1fr; align-items: center; }
+  .stage { display: flex; align-items: center; gap: 12px; font-size: 22px; font-weight: 700; letter-spacing: -0.2px; }
+  .stage svg { width: 30px; height: 30px; color: var(--blue); }
+  .note { padding-left: 26px; font-size: 16px; line-height: 1.4; color: var(--muted); }
+
+  .box { background: var(--card); border: 1.5px solid var(--line); border-radius: 14px; padding: 14px; display: flex; gap: 12px; }
+  .box.brain { border-color: var(--blue); flex-direction: column; gap: 10px; }
+  .box.split { background: none; border: 0; padding: 0; }
+  .box.split .box { flex: 1; flex-direction: column; gap: 4px; }
+
+  .repo { flex: 1; background: var(--inner); border-radius: 9px; padding: 10px 14px; font: 600 16px var(--mono); text-align: center; white-space: nowrap; }
+  .box.split .repo { background: none; padding: 0; }
+  .sub { font-size: 14.5px; color: var(--muted); text-align: center; }
+  .line { display: flex; align-items: baseline; gap: 12px; background: var(--inner); border-radius: 9px; padding: 10px 14px; }
+  .line b { font: 600 16px var(--mono); white-space: nowrap; }
+  .line span { font-size: 14.5px; color: var(--muted); }
+
+  .down { grid-column: 2; justify-self: center; width: 14px; height: 30px; margin: 4px 0; }
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute">
+  <symbol id="i-ear" viewBox="0 0 24 24"><path d="M6 8.5a6.5 6.5 0 1 1 13 0c0 6-6 6-6 10a3.5 3.5 0 1 1-7 0"/><path d="M15 8.5a2.5 2.5 0 0 0-5 0v1a2 2 0 1 1 0 4"/></symbol>
+  <symbol id="i-brain" viewBox="0 0 24 24"><path d="M12 18V5"/><path d="M15 13a4.17 4.17 0 01-3-4 4.17 4.17 0 01-3 4"/><path d="M17.707 6.294A3 3 0 1012 5a3 3 0 10-5.707 1.294"/><path d="M17.996 5.125a4 4 0 012.526 5.77"/><path d="M18 18a4 4 0 002-7.465"/><path d="M19.967 17.482a4 4 0 11-7.967.517 4 4 0 11-7.967-.517"/><path d="M6 18a4 4 0 01-2-7.465"/><path d="M6.004 5.125a4 4 0 00-2.526 5.77"/></symbol>
+  <symbol id="i-voice" viewBox="0 0 24 24"><path d="M2 10v3"/><path d="M6 6v11"/><path d="M10 3v18"/><path d="M14 8v7"/><path d="M18 5v13"/><path d="M22 10v3"/></symbol>
+  <symbol id="i-body" viewBox="0 0 24 24"><path d="M12 8V4H8"/><rect width="16" height="12" x="4" y="8" rx="2"/><path d="M2 14h2"/><path d="M20 14h2"/><path d="M15 13v2"/><path d="M9 13v2"/></symbol>
+  <symbol id="a-down" viewBox="0 0 14 30"><path d="M7 0V22" stroke="#6A7283" stroke-width="2" fill="none"/><path d="M1.5 19 L7 29 L12.5 19 z" fill="#6A7283"/></symbol>
+</svg>
+
+<div class="row">
+  <div class="stage"><svg class="ico"><use href="#i-ear"/></svg>Senses</div>
+  <div class="box">
+    <div class="repo">asr-engine</div>
+    <div class="repo">vision-modules</div>
+  </div>
+  <div class="note">speech, faces, gestures</div>
+</div>
+
+<div class="row"><svg class="down"><use href="#a-down"/></svg></div>
+
+<div class="row">
+  <div class="stage"><svg class="ico"><use href="#i-brain"/></svg>Brain</div>
+  <div class="box brain">
+    <div class="line"><b>wica-framework</b><span>World · Inputs · Commands · Agent</span></div>
+    <div class="line"><b>wica-interaction</b><span>links it all into one app</span></div>
+  </div>
+  <div class="note">any LLM: Anthropic, OpenAI,<br>Gemini, Mistral, HF Hub</div>
+</div>
+
+<div class="row"><svg class="down"><use href="#a-down"/></svg></div>
+
+<div class="row">
+  <div class="stage"><svg class="ico"><use href="#i-voice"/></svg>Voice</div>
+  <div class="box">
+    <div class="repo">tts-engine</div>
+  </div>
+  <div class="note">streaming TTS, 12+ providers</div>
+</div>
+
+<div class="row"><svg class="down"><use href="#a-down"/></svg></div>
+
+<div class="row">
+  <div class="stage"><svg class="ico"><use href="#i-body"/></svg>Bodies</div>
+  <div class="box split">
+    <div class="box"><div class="repo">naoqi-bridge</div><div class="sub">NAO / Pepper</div></div>
+    <div class="box"><div class="repo">reachy-mini-bridge</div><div class="sub">Reachy Mini</div></div>
+  </div>
+  <div class="note">real robot, simulator,<br>or offline fake</div>
+</div>
+
+</body>
+</html>

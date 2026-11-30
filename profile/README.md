@@ -10,27 +10,7 @@ At the core, [**wica-framework**](https://github.com/funwithagents/wica-framewor
 
 ## How the pieces fit
 
-```text
-            ┌──────────────────────────────────────────┐
-  Senses    │  asr-engine   vision-modules             │   speech, faces, gestures
-            └───────────────┬──────────────────────────┘
-                            ▼
-  Brain     ┌──────────────────────────────────────────┐
-            │  wica-framework  (World · Inputs ·       │   any LLM: Anthropic, OpenAI,
-            │                   Commands · Agent)      │   Gemini, Mistral, HF Hub
-            │  wica-interaction (links it all into     │
-            │                    one app)              │
-            └───────────────┬──────────────────────────┘
-                            ▼
-  Voice     ┌──────────────────────────────────────────┐
-            │  tts-engine                              │   streaming TTS, 12+ providers
-            └───────────────┬──────────────────────────┘
-                            ▼
-  Bodies    ┌────────────────────┐  ┌──────────────────┐
-            │ naoqi-bridge       │  │ reachy-mini-     │   real robot, simulator,
-            │ (NAO / Pepper)     │  │ bridge           │   or offline fake
-            └────────────────────┘  └──────────────────┘
-```
+![How the pieces fit: senses (asr-engine, vision-modules) feed the brain (wica-framework, wica-interaction), which drives the voice (tts-engine) and the bodies (naoqi-bridge, reachy-mini-bridge)](https://raw.githubusercontent.com/funwithagents/.github/main/profile/architecture.png)
 
 Every block works on its own, and most ship an **MCP server** so you can plug them straight into an agent.
 ## Projects
